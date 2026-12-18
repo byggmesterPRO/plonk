@@ -17,16 +17,12 @@ pub struct Screen {
 
 impl Screen {
     pub fn primary() -> Result<Self, DeskError> {
-        Monitor::all()?
-            .into_iter()
-            .find(|monitor| monitor.is_primary().unwrap_or(false))
-            .map(|monitor| Self {
-                monitor,
-                rgb: Vec::new(),
-                jpeg: Vec::new(),
-                outline: String::new(),
-            })
-            .ok_or(DeskError::NoDisplay)
+        super::capture::primary().map(|monitor| Self {
+            monitor,
+            rgb: Vec::new(),
+            jpeg: Vec::new(),
+            outline: String::new(),
+        })
     }
 
     pub fn outline(&mut self) -> &str {

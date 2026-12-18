@@ -21,10 +21,16 @@ use super::{
     error::DeskError,
 };
 
-fn primary() -> Result<Monitor, DeskError> {
+pub(super) fn primary() -> Result<Monitor, DeskError> {
     Monitor::all()?
         .into_iter()
-        .find(|monitor| monitor.is_primary().unwrap_or(false))
+        .min_by_key(|monitor| {
+            (
+                !monitor.is_primary().unwrap_or(false),
+                monitor.x().unwrap_or(i32::MAX),
+                monitor.y().unwrap_or(i32::MAX),
+            )
+        })
         .ok_or(DeskError::NoDisplay)
 }
 

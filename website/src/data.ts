@@ -2,7 +2,7 @@ export const repo = "https://github.com/ppmpreetham/plonk";
 export const download = `${repo}/releases/latest`;
 
 export const at = (path: string) => `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}${path.replace(/^\//, "")}`;
-export const version = "0.1.0";
+export const version = "0.1.1";
 
 export const name = "plonk";
 export const tagline = "Use your computer, hands free";
